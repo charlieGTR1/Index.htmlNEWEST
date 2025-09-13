@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quit Anything — Streak Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Share preview (replace YOUR_USERNAME & YOUR_REPO later) -->
+  <meta property="og:title" content="Quit Anything – Streak Tracker">
+  <meta property="og:description" content="Track any habit. Build streaks. Upgrade for daily motivation.">
+  <meta property="og:image" content="https://YOUR_USERNAME.github.io/YOUR_REPO/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="logo">Q</div>
+      <div>
+        <h1>Quit Anything</h1>
+        <p class="subtitle">Choose a habit, track your streak, stay strong.</p>
+      </div>
+    </header>
+
+    <!-- AUTH -->
+    <section id="auth-section" class="card">
+      <h2>Log in / Register</h2>
+      <input id="email" type="email" placeholder="Email" />
+      <input id="password" type="password" placeholder="Password" />
+      <div class="btn-row">
+        <button id="registerBtn">Register</button>
+        <button id="loginBtn">Login</button>
+      </div>
+    </section>
+
+    <!-- TRACKER (hidden until login) -->
+    <section id="tracker-section" class="card hidden">
+      <div class="top-row">
+        <div>
+          <h3>Your Habit</h3>
+          <input id="addiction" placeholder="e.g. Smoking, Vaping, Junk Food, Porn" />
+          <div class="small">Your habit is private — only you see it.</div>
+        </div>
+      </div>
+
+      <div class="streak-box">
+        <h2>Current Streak</h2>
+        <div id="streakDisplay" class="streak-number">0</div>
+        <div class="controls">
+          <button id="addDayBtn">+ Add Day</button>
+          <button id="resetBtn" class="ghost">Reset</button>
+        </div>
+        <div class="small">Longest: <span id="longestDisplay">0</span> days</div>
+      </div>
+
+      <div class="card-quiet">
+        <h4>Pro</h4>
+        <p id="motivationText">Pro users get personalized daily motivation & reminders.</p>
+        <div class="btn-row">
+          <a id="upgradeLink" class="button green" target="_blank" rel="noopener">Upgrade to Pro — £5/month</a>
+          <button id="claimProBtn" class="ghost">Claim Pro (after checkout)</button>
+        </div>
+        <div id="proStatus" class="small">Status: Free</div>
+      </div>
+
+      <div class="logout-row">
+        <button id="logoutBtn" class="ghost">Log out</button>
+      </div>
+    </section>
+
+    <footer class="footer small">
+      <p>Built to help. <span id="visits">—</span> visits</p>
+    </footer>
+  </main>
+
+  <!-- Firebase compat SDKs (client) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+
+  <!-- App logic -->
+  <script src="app.js"></script>
+</body>
+</html>
